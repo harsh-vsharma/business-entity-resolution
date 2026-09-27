@@ -1,0 +1,40 @@
+cands 64477162 pos 7304687 74s
+features 52 train 6506508 val 6502125 223s
+Training until validation scores don't improve for 50 rounds
+[100]	valid_0's binary_logloss: 0.0129999
+[200]	valid_0's binary_logloss: 0.0115705
+[300]	valid_0's binary_logloss: 0.0112687
+[400]	valid_0's binary_logloss: 0.0111446
+[500]	valid_0's binary_logloss: 0.0110784
+[600]	valid_0's binary_logloss: 0.0110297
+Did not meet early stopping. Best iteration is:
+[597]	valid_0's binary_logloss: 0.0110284
+trained 597 375s
+top features: [('rk_all', 13379114), ('sc_all', 3318252), ('h_lev', 678080), ('nums_jacc', 653860), ('a_tset', 608947), ('c_partial', 579909), ('n_ratio', 423844), ('c_lev', 345583), ('addr_jacc', 234071), ('rk_min', 226730), ('c_jw', 207754), ('c_ratio', 182321), ('hnum_eq', 179172), ('legal_eq', 162882), ('core_jacc', 152089), ('n_tset', 148854), ('a_tsort', 148366), ('c_addr_len', 147401), ('c_tset', 140811), ('addr_inter', 121210), ('c_core_len', 116402), ('nums_inter', 112523), ('a_partial', 109794), ('words_jacc', 92241), ('s_rank', 89682)]
+thr=0.2: val macro F0.5=0.9487 (pred pairs 749551)
+thr=0.3: val macro F0.5=0.9563 (pred pairs 738590)
+thr=0.4: val macro F0.5=0.9608 (pred pairs 730558)
+thr=0.5: val macro F0.5=0.9635 (pred pairs 723809)
+thr=0.6: val macro F0.5=0.9652 (pred pairs 717778)
+thr=0.7: val macro F0.5=0.9662 (pred pairs 711775)
+thr=0.8: val macro F0.5=0.9659 (pred pairs 704957)
+thr=0.9: val macro F0.5=0.9630 (pred pairs 693277)
+done 422s
+      424.25 real      1810.65 user       299.94 sys
+          8332312576  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+            28401486  page reclaims
+              222115  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+              948321  voluntary context switches
+            18438159  involuntary context switches
+      10599855180226  instructions retired
+       6447487228070  cycles elapsed
+         26327504424  peak memory footprint

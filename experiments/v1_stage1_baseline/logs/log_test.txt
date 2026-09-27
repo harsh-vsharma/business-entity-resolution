@@ -1,0 +1,44 @@
+  block test all France: 4289329 pairs, 9s
+  block test all India: 14130215 pairs, 62s
+  block test all US: 11439564 pairs, 92s
+  block test name France: 3909431 pairs, 94s
+  block test name India: 13257943 pairs, 102s
+  block test name US: 10702835 pairs, 113s
+  block test addr France: 4079997 pairs, 123s
+  block test addr India: 13700261 pairs, 167s
+  block test addr US: 11089566 pairs, 185s
+blocking done 203s
+test cands 62871426 19s
+  scored 2,000,000/62,871,426 48s
+  scored 4,000,000/62,871,426 73s
+  scored 6,000,000/62,871,426 99s
+  scored 8,000,000/62,871,426 126s
+  scored 10,000,000/62,871,426 153s
+  scored 12,000,000/62,871,426 180s
+  scored 14,000,000/62,871,426 206s
+  scored 16,000,000/62,871,426 234s
+  scored 18,000,000/62,871,426 261s
+  scored 20,000,000/62,871,426 287s
+  scored 22,000,000/62,871,426 312s
+  scored 24,000,000/62,871,426 337s
+  scored 26,000,000/62,871,426 361s
+  scored 28,000,000/62,871,426 386s
+  scored 30,000,000/62,871,426 413s
+  scored 32,000,000/62,871,426 442s
+  scored 34,000,000/62,871,426 470s
+  scored 36,000,000/62,871,426 497s
+  scored 38,000,000/62,871,426 524s
+  scored 40,000,000/62,871,426 552s
+  scored 42,000,000/62,871,426 581s
+  scored 44,000,000/62,871,426 609s
+  scored 46,000,000/62,871,426 636s
+  scored 48,000,000/62,871,426 664s
+  scored 50,000,000/62,871,426 691s
+  scored 52,000,000/62,871,426 718s
+  scored 54,000,000/62,871,426 746s
+  scored 56,000,000/62,871,426 774s
+  scored 58,000,000/62,871,426 803s
+  scored 60,000,000/62,871,426 831s
+  scored 62,000,000/62,871,426 861s
+  scored 62,871,426/62,871,426 875s
+matches 5,669,150 for 1,628,789 S1; done 889s
