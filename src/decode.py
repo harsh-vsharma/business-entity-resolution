@@ -24,3 +24,13 @@ def expected_f_select(pairs: pl.DataFrame, prob: str = "p", floor: float = 0.05,
     d = d.with_columns(kstar.alias("_kstar"))
     keep = (pl.col("_k") <= pl.col("_kstar")) & (pl.col("_efmax") > pl.col("_e0"))
     return d.filter(keep).drop([c for c in d.columns if c.startswith("_")])
+
+
+def assign_k(pairs: pl.DataFrame, thr_by_k: dict, prob: str = "p", conf: float = 0.9, floor: float = 0.3) -> pl.DataFrame:
+    """Many-to-one decoding with a threshold that depends on k = number of OTHER confident (prob >= conf) records
+    already pointing at the same S1 (buckets 0, 1, 2, 3+). Under F0.5 the marginal-inclusion odds rise with k."""
+    best = pairs.filter(pl.col(prob) >= floor).sort(prob, descending=True).unique(["src", "c_rid"], keep="first")
+    p = pl.col(prob)
+    k = ((p >= conf).sum().over("s1_rid") - (p >= conf).cast(pl.UInt32)).clip(0, 3)
+    thr = (pl.when(k == 0).then(thr_by_k[0]).when(k == 1).then(thr_by_k[1]).when(k == 2).then(thr_by_k[2]).otherwise(thr_by_k[3]))
+    return best.filter(p >= thr)

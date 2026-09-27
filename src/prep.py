@@ -78,7 +78,8 @@ STREET_TYPES = ["st", "rd", "ave", "dr", "ln", "ct", "cir", "blvd", "pl", "pkwy"
 
 
 def blocking_tokens(df: pl.DataFrame, kind: str = "all") -> pl.DataFrame:
-    """Long table (rid, h) of hashed blocking tokens. kind in {name, addr, all}."""
+    """Long table (rid, h, comp) of hashed blocking tokens. kind in {name, addr, all}. comp marks composite
+    tokens (never df-capped): concatenated name c:, name bigram b:, number+word h:/h2:, postal+name-token p:."""
     parts = []
     if kind in ("name", "all"):
         name_t = pl.when(pl.col("core_toks").list.len() > 0).then(pl.col("core_toks")).otherwise(
@@ -86,7 +87,7 @@ def blocking_tokens(df: pl.DataFrame, kind: str = "all") -> pl.DataFrame:
         nm = df.select("rid", name_t.alias("t"))
         parts.append(nm.select("rid", pl.col("t").list.eval(pl.lit("n:") + pl.element()).alias("tok")))
         parts.append(nm.filter(pl.col("t").list.len() > 1).select(
-            "rid", pl.concat_list([pl.lit("n:") + pl.col("t").list.join("")]).alias("tok")))
+            "rid", pl.concat_list([pl.lit("c:") + pl.col("t").list.join("")]).alias("tok")))
         parts.append(nm.filter(pl.col("t").list.len() > 1).select(
             "rid", pl.concat_list([pl.lit("b:") + pl.col("t").list.get(0) + pl.lit("_") + pl.col("t").list.get(1)]).alias("tok")))
     if kind in ("addr", "all"):
@@ -99,7 +100,14 @@ def blocking_tokens(df: pl.DataFrame, kind: str = "all") -> pl.DataFrame:
         for off in (1, 2):
             j = num.with_columns((pl.col("p") + off).alias("p")).join(nxt, on=["rid", "p"], suffix="_n")
             comp.append(j.select("rid", (pl.lit("h:") + pl.col("t") + pl.lit("_") + pl.col("t_n")).alias("tok")))
+            if off == 1:
+                comp.append(j.filter(pl.col("t").str.len_chars() >= 3).select(
+                    "rid", (pl.lit("h2:") + pl.col("t").str.slice(0, 2) + pl.lit("_") + pl.col("t_n")).alias("tok")))
         parts.append(pl.concat(comp).group_by("rid").agg(pl.col("tok")))
+        parts.append(df.filter(pl.col("postal").is_not_null()).select(
+            "rid", pl.col("core_toks").list.eval(pl.lit("p:") + pl.lit("") + pl.element()).alias("tok"), "postal")
+            .explode("tok").drop_nulls("tok").select("rid", (pl.col("tok") + pl.lit("_") + pl.col("postal")).alias("tok")))
     long = pl.concat([p.explode("tok") if p.schema["tok"] == pl.List(pl.Utf8) else p for p in parts])
     long = long.drop_nulls("tok").unique(["rid", "tok"])
-    return long.select("rid", pl.col("tok").hash(seed=17).alias("h"))
+    return long.select("rid", pl.col("tok").hash(seed=17).alias("h"),
+                       (~(pl.col("tok").str.starts_with("n:") | pl.col("tok").str.starts_with("a:"))).alias("comp"))

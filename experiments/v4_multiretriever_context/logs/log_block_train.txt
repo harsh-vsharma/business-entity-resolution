@@ -1,0 +1,55 @@
+  block train all India: 16518300 pairs, 106s
+  block train all US: 24703562 pairs, 258s
+  block train name India: 11720666 pairs, 332s
+  block train name US: 17294274 pairs, 514s
+  block train addr India: 23828546 pairs, 577s
+  block train addr US: 35513023 pairs, 646s
+  block train fwd India: 5299116 pairs, 1098s
+  block train fwd US: 7941798 pairs, 1359s
+  block train cng India: 622810 pairs, 1450s
+  block train cng US: 1110720 pairs, 1799s
+blocking done 1839s
+./code/business_entity_resolution/src/step2_block.py:25: DeprecationWarning: In Polars 2.0, the default behavior for `empty_as_null` will change to `False`. To keep the current behavior, explicitly set `empty_as_null=True`.
+  pos = gt.explode("matched").drop_nulls("matched").rename({"matched": "c_id"}).with_columns(pl.lit(True).alias("y"))
+union: pairs=99,567,585 per_S1=45.12 recall=0.9664
+  rk_all<=1: pairs=10,310,681 recall=0.9135
+  rk_all<=2: pairs=20,617,573 recall=0.9365
+  rk_all<=3: pairs=30,921,170 recall=0.9463
+  rk_all<=4: pairs=41,221,862 recall=0.9523
+  rk_name<=1: pairs=9,703,544 recall=0.4228
+  rk_name<=2: pairs=19,375,222 recall=0.5016
+  rk_name<=3: pairs=29,014,940 recall=0.5439
+  rk_addr<=1: pairs=9,926,184 recall=0.7212
+  rk_addr<=2: pairs=19,830,673 recall=0.7754
+  rk_addr<=3: pairs=29,722,426 recall=0.7995
+  rk_addr<=4: pairs=39,603,788 recall=0.8147
+  rk_addr<=5: pairs=49,476,474 recall=0.8251
+  rk_addr<=6: pairs=59,341,569 recall=0.8326
+  rk_fwd<=1: pairs=4,413,640 recall=0.4552
+  rk_fwd<=2: pairs=8,827,278 recall=0.7297
+  rk_fwd<=3: pairs=13,240,914 recall=0.8603
+  rk_cng<=1: pairs=346,706 recall=0.0251
+  rk_cng<=2: pairs=693,412 recall=0.0294
+  rk_cng<=3: pairs=1,040,118 recall=0.0316
+  rk_cng<=4: pairs=1,386,824 recall=0.0328
+  rk_cng<=5: pairs=1,733,530 recall=0.0336
+  any_rank<=1: pairs=19,183,567 per_S1=8.69 recall=0.9319
+  any_rank<=2: pairs=43,187,545 per_S1=19.57 recall=0.9529
+     1877.42 real     13625.22 user       689.79 sys
+          8733016064  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+            94680274  page reclaims
+               44485  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+              930344  voluntary context switches
+            25466895  involuntary context switches
+      12424598718521  instructions retired
+      41187172959464  cycles elapsed
+         24010019792  peak memory footprint

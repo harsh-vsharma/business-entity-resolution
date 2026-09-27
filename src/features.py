@@ -40,13 +40,13 @@ def context_features(c: pl.DataFrame) -> pl.DataFrame:
     """Rank/gap features within each query's S1 list and each S1's candidate list (by combined retrieval score)."""
     s = pl.col("sc_best")
     return c.with_columns(
-        pl.len().over(["src", "c_rid"]).cast(pl.UInt8).alias("q_ncand"),
+        pl.len().over(["src", "c_rid"]).cast(pl.UInt32).alias("q_ncand"),
         (s - s.max().over(["src", "c_rid"])).alias("q_gap_best"),
-        s.rank("ordinal", descending=True).over(["src", "c_rid"]).cast(pl.UInt8).alias("q_rank"),
-        pl.len().over("s1_rid").cast(pl.UInt16).alias("s_ncand"),
+        s.rank("ordinal", descending=True).over(["src", "c_rid"]).cast(pl.UInt32).alias("q_rank"),
+        pl.len().over("s1_rid").cast(pl.UInt32).alias("s_ncand"),
         (s - s.max().over("s1_rid")).alias("s_gap_best"),
-        s.rank("ordinal", descending=True).over("s1_rid").cast(pl.UInt16).alias("s_rank"),
-        pl.len().over(["s1_rid", "src"]).cast(pl.UInt16).alias("s_ncand_src"),
+        s.rank("ordinal", descending=True).over("s1_rid").cast(pl.UInt32).alias("s_rank"),
+        pl.len().over(["s1_rid", "src"]).cast(pl.UInt32).alias("s_ncand_src"),
     ).with_columns(
         (s - s.filter(s < s.max()).max().over(["src", "c_rid"]).fill_null(0)).alias("q_gap_second"),
     )
@@ -101,8 +101,8 @@ def pair_features(c: pl.DataFrame, recs: dict) -> pl.DataFrame:
         pl.col("s_addr_toks").list.len().cast(pl.UInt8).alias("s_addr_len"),
         pl.col("c_core_toks").list.len().cast(pl.UInt8).alias("c_core_len"),
         pl.col("s_core_toks").list.len().cast(pl.UInt8).alias("s_core_len"),
-        pl.col("c_core_n").str.len_chars().cast(pl.UInt16).alias("c_core_chars"),
-        pl.col("s_core_n").str.len_chars().cast(pl.UInt16).alias("s_core_chars"),
+        pl.col("c_core_n").str.len_chars().cast(pl.UInt32).alias("c_core_chars"),
+        pl.col("s_core_n").str.len_chars().cast(pl.UInt32).alias("s_core_chars"),
         pl.col("c_name_indic").cast(pl.Int8).alias("c_indic"),
         pl.col("c_business_address").str.contains(r"[ऀ-ൿ]").cast(pl.Int8).alias("c_addr_indic"),
         pl.col("s_addr_toks").list.set_intersection(stc).list.set_intersection(
@@ -110,6 +110,14 @@ def pair_features(c: pl.DataFrame, recs: dict) -> pl.DataFrame:
         pl.col("c_addr_toks").list.set_intersection(stc).list.len().cast(pl.Int8).alias("c_has_state"),
         (pl.col("s_hnum").cast(pl.Int64, strict=False) - pl.col("c_hnum").cast(pl.Int64, strict=False)).abs()
         .cast(pl.Float32).alias("h_absdiff"),
+        pl.when(pl.col("s_hnum").is_null() | pl.col("c_hnum").is_null()).then(-1).otherwise(
+            (pl.col("s_hnum").str.starts_with(pl.col("c_hnum")) | pl.col("c_hnum").str.starts_with(pl.col("s_hnum"))).cast(pl.Int8)
+        ).cast(pl.Int8).alias("h_prefix"),
+        pl.when(pl.col("s_hnum").is_null() | pl.col("c_hnum").is_null()).then(-1).otherwise(
+            (pl.col("s_hnum").str.ends_with(pl.col("c_hnum")) | pl.col("c_hnum").str.ends_with(pl.col("s_hnum"))).cast(pl.Int8)
+        ).cast(pl.Int8).alias("h_suffix"),
+        (pl.col("s_hnum").str.len_chars().cast(pl.Int16) - pl.col("c_hnum").str.len_chars().cast(pl.Int16)).alias("h_lendiff"),
+        pl.col("s_nums").list.len().cast(pl.UInt8).alias("s_nnums"), pl.col("c_nums").list.len().cast(pl.UInt8).alias("c_nnums"),
         pl.col("s_name_freq").alias("sf_name"), pl.col("c_name_freq").alias("cf_name"),
         pl.col("s_addr_freq").alias("sf_addr"), pl.col("c_addr_freq").alias("cf_addr"),
     ).with_columns(
@@ -117,10 +125,10 @@ def pair_features(c: pl.DataFrame, recs: dict) -> pl.DataFrame:
         .alias("h_reldiff"),
     )
     drop = [x for x in d.columns if x.startswith("s_") and x not in ("s_ncand", "s_gap_best", "s_rank", "s_ncand_src",
-                                                                     "s_addr_len", "s_core_len", "s_core_chars")]
+                                                                     "s_addr_len", "s_core_len", "s_core_chars", "s_nnums")]
     drop += [x for x in d.columns if x.startswith("c_") and x not in ("c_rid", "c_addr_len", "c_core_len",
                                                                      "c_core_chars", "c_indic", "c_addr_indic",
-                                                                     "c_has_state", "c_ratio", "c_tsort", "c_tset",
+                                                                     "c_has_state", "c_nnums", "c_ratio", "c_tsort", "c_tset",
                                                                      "c_partial", "c_jw", "c_lev")]
     return d.drop(drop)
 
