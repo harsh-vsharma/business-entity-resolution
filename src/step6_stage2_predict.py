@@ -9,7 +9,7 @@ from step3_train import prep_cands, build_features
 from step4_predict import write_lists
 from stage2 import score_stage1, p_context, to_x
 
-THR2 = float(os.environ.get("ER_THR2", "0.6"))
+THR2 = float(os.environ.get("ER_THR2", "0.725"))
 
 if __name__ == "__main__":
     t = time.time()

@@ -6,7 +6,7 @@ from sparse_dot_topn import sp_matmul_topn
 from config import WORK_DIR, N_THREADS
 from prep import blocking_tokens
 
-KINDS = [(k, int(m)) for k, m in (x.split(":") for x in os.environ.get("ER_KINDS", "all:3,name:3,addr:3").split(","))]
+KINDS = [(k, int(m)) for k, m in (x.split(":") for x in os.environ.get("ER_KINDS", "all:4,name:3,addr:4").split(","))]
 DF_CAP = int(os.environ.get("ER_DF_CAP", "3000"))
 MIN_SCORE = float(os.environ.get("ER_MIN_SCORE", "0.05"))
 Q_CHUNK = 1_000_000

@@ -1,0 +1,174 @@
+  block train all India: 16495787 pairs, 46s
+  block train all US: 24672879 pairs, 123s
+  block train name India: 11487669 pairs, 132s
+  block train name US: 16643697 pairs, 158s
+  block train addr India: 15885333 pairs, 210s
+  block train addr US: 23696059 pairs, 254s
+blocking done 280s
+./code/business_entity_resolution/src/step2_block.py:25: DeprecationWarning: In Polars 2.0, the default behavior for `empty_as_null` will change to `False`. To keep the current behavior, explicitly set `empty_as_null=True`.
+  pos = gt.explode("matched").drop_nulls("matched").rename({"matched": "c_id"}).with_columns(pl.lit(True).alias("y"))
+union: pairs=79,496,746 per_S1=36.02 recall=0.9599
+  rk_all<=1: pairs=10,302,436 recall=0.9213
+  rk_all<=2: pairs=20,597,542 recall=0.9414
+  rk_all<=3: pairs=30,885,938 recall=0.9498
+  rk_all<=4: pairs=41,168,666 recall=0.9550
+  rk_name<=1: pairs=9,589,574 recall=0.4353
+  rk_name<=2: pairs=18,932,196 recall=0.5167
+  rk_name<=3: pairs=28,131,366 recall=0.5604
+  rk_addr<=1: pairs=9,922,324 recall=0.7241
+  rk_addr<=2: pairs=19,821,567 recall=0.7799
+  rk_addr<=3: pairs=29,707,153 recall=0.8039
+  rk_addr<=4: pairs=39,581,392 recall=0.8188
+  any_rank<=1: pairs=18,690,003 per_S1=8.47 recall=0.9317
+  any_rank<=2: pairs=41,642,692 per_S1=18.87 recall=0.9490
+  block test all France: 5714347 pairs, 8s
+  block test all India: 18835277 pairs, 64s
+  block test all US: 15250550 pairs, 100s
+  block test name France: 3909431 pairs, 103s
+  block test name India: 13257943 pairs, 112s
+  block test name US: 10702835 pairs, 125s
+  block test addr France: 5435850 pairs, 142s
+  block test addr India: 18253605 pairs, 190s
+  block test addr US: 14779383 pairs, 211s
+blocking done 244s
+cands 79496746 pos 7332273 106s
+features 58 train 7983978 val 8007866 358s
+Training until validation scores don't improve for 50 rounds
+[100]	valid_0's binary_logloss: 0.00930548
+[200]	valid_0's binary_logloss: 0.00816123
+[300]	valid_0's binary_logloss: 0.00793647
+[400]	valid_0's binary_logloss: 0.0078284
+[500]	valid_0's binary_logloss: 0.00776469
+[600]	valid_0's binary_logloss: 0.00773452
+Early stopping, best iteration is:
+[639]	valid_0's binary_logloss: 0.00772173
+trained 639 590s
+top features: [('rk_all', 15256239), ('a_tset', 3035803), ('nums_jacc', 818765), ('c_partial', 704719), ('sc_all', 685961), ('h_absdiff', 448908), ('c_jw', 441307), ('n_ratio', 347094), ('sc_sum', 329326), ('c_lev', 238873), ('q_rank', 227965), ('addr_jacc', 224152), ('c_ratio', 223857), ('n_tset', 186933), ('c_tsort', 140866), ('core_jacc', 133972), ('c_addr_len', 131327), ('s_rank', 114568), ('h_lev', 104348), ('c_core_len', 102380), ('c_core_chars', 100841), ('addr_inter', 87272), ('legal_eq', 83716), ('q_gap_second', 79530), ('h_reldiff', 78905)]
+thr=0.2: val macro F0.5=0.9556 (pred pairs 749001)
+thr=0.3: val macro F0.5=0.9618 (pred pairs 739701)
+thr=0.4: val macro F0.5=0.9657 (pred pairs 732759)
+thr=0.5: val macro F0.5=0.9681 (pred pairs 726880)
+thr=0.6: val macro F0.5=0.9697 (pred pairs 721732)
+thr=0.7: val macro F0.5=0.9706 (pred pairs 716826)
+thr=0.8: val macro F0.5=0.9704 (pred pairs 711650)
+thr=0.9: val macro F0.5=0.9685 (pred pairs 703184)
+done 663s
+Training until validation scores don't improve for 50 rounds
+[200]	valid_0's binary_logloss: 0.00811477
+[400]	valid_0's binary_logloss: 0.00779266
+[600]	valid_0's binary_logloss: 0.00770792
+Did not meet early stopping. Best iteration is:
+[627]	valid_0's binary_logloss: 0.00770334
+model B ready 605s
+    stage1 scored 2,000,000/79,496,746
+    stage1 scored 4,000,000/79,496,746
+    stage1 scored 6,000,000/79,496,746
+    stage1 scored 8,000,000/79,496,746
+    stage1 scored 10,000,000/79,496,746
+    stage1 scored 12,000,000/79,496,746
+    stage1 scored 14,000,000/79,496,746
+    stage1 scored 16,000,000/79,496,746
+    stage1 scored 18,000,000/79,496,746
+    stage1 scored 20,000,000/79,496,746
+    stage1 scored 22,000,000/79,496,746
+    stage1 scored 24,000,000/79,496,746
+    stage1 scored 26,000,000/79,496,746
+    stage1 scored 28,000,000/79,496,746
+    stage1 scored 30,000,000/79,496,746
+    stage1 scored 32,000,000/79,496,746
+    stage1 scored 34,000,000/79,496,746
+    stage1 scored 36,000,000/79,496,746
+    stage1 scored 38,000,000/79,496,746
+    stage1 scored 40,000,000/79,496,746
+    stage1 scored 42,000,000/79,496,746
+    stage1 scored 44,000,000/79,496,746
+    stage1 scored 46,000,000/79,496,746
+    stage1 scored 48,000,000/79,496,746
+    stage1 scored 50,000,000/79,496,746
+    stage1 scored 52,000,000/79,496,746
+    stage1 scored 54,000,000/79,496,746
+    stage1 scored 56,000,000/79,496,746
+    stage1 scored 58,000,000/79,496,746
+    stage1 scored 60,000,000/79,496,746
+    stage1 scored 62,000,000/79,496,746
+    stage1 scored 64,000,000/79,496,746
+    stage1 scored 66,000,000/79,496,746
+    stage1 scored 68,000,000/79,496,746
+    stage1 scored 70,000,000/79,496,746
+    stage1 scored 72,000,000/79,496,746
+    stage1 scored 74,000,000/79,496,746
+    stage1 scored 76,000,000/79,496,746
+    stage1 scored 78,000,000/79,496,746
+    stage1 scored 79,496,746/79,496,746
+prune p1>=0.01: pairs 8,343,222 (3.78/S1), pos kept 0.9989 of cand positives, 2187s
+stage2 features 70 train 1668679 val 833069 2263s
+stage1 p1 on val:
+  thr=0.3: val macro F0.5=0.9618
+  thr=0.4: val macro F0.5=0.9657
+  thr=0.5: val macro F0.5=0.9681
+  thr=0.55: val macro F0.5=0.9691
+  thr=0.6: val macro F0.5=0.9697
+  thr=0.65: val macro F0.5=0.9703
+  thr=0.7: val macro F0.5=0.9706
+  thr=0.75: val macro F0.5=0.9706
+  thr=0.8: val macro F0.5=0.9704
+  thr=0.85: val macro F0.5=0.9698
+Training until validation scores don't improve for 50 rounds
+[200]	valid_0's binary_logloss: 0.0546483
+[400]	valid_0's binary_logloss: 0.0543179
+Early stopping, best iteration is:
+[409]	valid_0's binary_logloss: 0.0543156
+top features: [('pq_gap_second', 4319446), ('p1', 954626), ('ps_gap_best', 66085), ('ps_other_sum', 56171), ('pq_other_sum', 29322), ('n_ratio', 23219), ('s_ncand', 23106), ('pq_gap_best', 19812), ('sc_all', 19593), ('q_gap_second', 19568), ('ps_ncand', 18203), ('ps_n_conf_src', 17512), ('h_reldiff', 17222), ('h_absdiff', 16479), ('sc_sum', 16213), ('s_gap_best', 15822), ('a_tsort', 15323), ('a_tset', 15231), ('s_ncand_src', 14698), ('s_rank', 14515)]
+stage2 p2 on val:
+  thr=0.3: val macro F0.5=0.9668
+  thr=0.4: val macro F0.5=0.9698
+  thr=0.5: val macro F0.5=0.9718
+  thr=0.55: val macro F0.5=0.9723
+  thr=0.6: val macro F0.5=0.9728
+  thr=0.65: val macro F0.5=0.9731
+  thr=0.7: val macro F0.5=0.9732
+  thr=0.75: val macro F0.5=0.9732
+  thr=0.8: val macro F0.5=0.9729
+  thr=0.85: val macro F0.5=0.9722
+done 2327s
+    stage1 scored 2,000,000/77,263,075
+    stage1 scored 4,000,000/77,263,075
+    stage1 scored 6,000,000/77,263,075
+    stage1 scored 8,000,000/77,263,075
+    stage1 scored 10,000,000/77,263,075
+    stage1 scored 12,000,000/77,263,075
+    stage1 scored 14,000,000/77,263,075
+    stage1 scored 16,000,000/77,263,075
+    stage1 scored 18,000,000/77,263,075
+    stage1 scored 20,000,000/77,263,075
+    stage1 scored 22,000,000/77,263,075
+    stage1 scored 24,000,000/77,263,075
+    stage1 scored 26,000,000/77,263,075
+    stage1 scored 28,000,000/77,263,075
+    stage1 scored 30,000,000/77,263,075
+    stage1 scored 32,000,000/77,263,075
+    stage1 scored 34,000,000/77,263,075
+    stage1 scored 36,000,000/77,263,075
+    stage1 scored 38,000,000/77,263,075
+    stage1 scored 40,000,000/77,263,075
+    stage1 scored 42,000,000/77,263,075
+    stage1 scored 44,000,000/77,263,075
+    stage1 scored 46,000,000/77,263,075
+    stage1 scored 48,000,000/77,263,075
+    stage1 scored 50,000,000/77,263,075
+    stage1 scored 52,000,000/77,263,075
+    stage1 scored 54,000,000/77,263,075
+    stage1 scored 56,000,000/77,263,075
+    stage1 scored 58,000,000/77,263,075
+    stage1 scored 60,000,000/77,263,075
+    stage1 scored 62,000,000/77,263,075
+    stage1 scored 64,000,000/77,263,075
+    stage1 scored 66,000,000/77,263,075
+    stage1 scored 68,000,000/77,263,075
+    stage1 scored 70,000,000/77,263,075
+    stage1 scored 72,000,000/77,263,075
+    stage1 scored 74,000,000/77,263,075
+    stage1 scored 76,000,000/77,263,075
+    stage1 scored 77,263,075/77,263,075
+test kept 7,112,791 pairs (4.11/S1) 1536s
+matches 5,750,084 for 1,627,035 S1; done 1680s
