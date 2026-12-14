@@ -2,7 +2,7 @@
 # End-to-end: raw TSVs -> normalisation -> blocking -> stage-1 (A, B) -> stage-2 -> output/*.tsv
 # Env overrides: ER_DATA_DIR (dataset dir with train/ and test/), ER_WORK_DIR, ER_OUT_DIR, ER_THREADS.
 set -euo pipefail
-cd "$(dirname "$0")/src"
+cd "$(dirname "$0")/../src"
 PY=${PYTHON:-python}
 $PY step1_prep.py train test                       # normalise all 6 source files, learn Indic token maps from train pairs
 $PY step2_block.py train                           # multi-retriever blocking on train + recall report

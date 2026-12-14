@@ -1,10 +1,14 @@
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
 import polars as pl, numpy as np, sys, time
-sys.path.insert(0, './code/business_entity_resolution/src')
 import blocking as B
 from prep import blocking_tokens
 from step1_prep import load_gt
 from sparse_dot_topn import sp_matmul_topn
-W = './work2'
+from config import WORK_DIR
+W = sys.argv[1] if len(sys.argv) > 1 else WORK_DIR
 t = time.time()
 cols = ['rid', 'entity_id', 'country', 'core_toks', 'name_n', 'addr_toks', 'nums', 'words', 'hnum', 'name_indic']
 s1 = pl.read_parquet(f'{W}/norm_train_s1.parquet', columns=cols)

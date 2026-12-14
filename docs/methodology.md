@@ -1,8 +1,10 @@
-# ML Challenge 2026: Business Entity Resolution Solution Template
+# Methodology — Business Entity Resolution (Amazon ML Challenge 2026)
 
 **Team Name:** bluely
 **Team Members:** Harsh Vardhan Sharma, Akshat Jha, Bhavya Sunkari (Indian Institute of Technology (IIT), Mandi)
 **Submission Date:** 2026-09-27
+
+> This is the methodology write-up submitted with the final entry (v3). Section 5.1 also lists v4, developed after the final upload.
 
 ---
 
@@ -88,7 +90,7 @@ Exploiting the dataset's many-to-one structure at every stage made a laptop-scal
 
 ### A. Code Artefacts
 
-`code/business_entity_resolution/` — see its README. Entry point `run_all.sh` runs
+`src/` — see the repository README. Entry point `scripts/run_all.sh` runs
 `step1_prep.py` → `step2_block.py train|test` → `step3_train.py` → `step5_stage2_train.py` → `step6_stage2_predict.py`,
 writing `output/matching_results.tsv` and `output/candidate_pairs.tsv`.
 

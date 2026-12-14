@@ -1,5 +1,8 @@
-import polars as pl, sys, json, itertools, time
-sys.path.insert(0, './code/business_entity_resolution/src')
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
+import polars as pl, sys, json
 from metrics import macro_f05
 from decode import assign, assign_k
 from step1_prep import load_gt

@@ -1,6 +1,6 @@
-# v4 — multi-retriever blocking + context-rich stage 2 (in progress)
+# v4 — multi-retriever blocking + context-rich stage 2
 
-Built on v3. Diagnosis on v3 (`work4/diag_miss.log`, `diag_val.log`): blocking missed 4.0% of true pairs;
+Built on v3. Diagnosis on v3 (`tools/diag_miss.py`, `tools/diag_val.py`): blocking missed 4.0% of true pairs;
 54% of misses had name AND address overlap with the true S1 but were outranked (common-name tokens deleted by
 the df-cap made those records address-only, then house-number perturbation left same-street ties); 33% were
 empty-address name-only records (typos/leet/domain names); 13% address-only. Widening top-k recovers little

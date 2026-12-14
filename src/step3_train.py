@@ -1,9 +1,9 @@
-import os, sys, time, json
+import os, time, json
 import numpy as np
 import polars as pl
 import lightgbm as lgb
 from config import WORK_DIR, N_THREADS
-from features import load_records, pair_features, context_features, feature_columns
+from features import load_records, pair_features, feature_columns
 from metrics import macro_f05
 from decode import assign
 from step1_prep import load_gt

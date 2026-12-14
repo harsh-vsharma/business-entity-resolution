@@ -1,4 +1,4 @@
-# v2 — stage-2 stacking (current best)
+# v2 — stage-2 stacking
 
 - Blocking and stage-1 as in v1 (model A = v1 model; model B trained on S1 fold 1).
 - **OOF stage-1 scores** for all 64.5M train pairs (fold-0 S1 by B, others by A); test scored by A.

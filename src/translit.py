@@ -55,7 +55,6 @@ def apply_addr_map(df: pl.DataFrame, addr_map: pl.DataFrame, raw_col="business_a
     has = df[raw_col].str.contains(INDIC_RE)
     if not has.any():
         return df
-    keys = addr_map["h"].to_list(); vals = addr_map["e"].to_list()
     sub = df.with_row_index("_r").filter(has).select("_r", pl.col(raw_col).str.split(",").alias("_c"))
     ex = sub.explode("_c").with_columns(pl.int_range(pl.len()).over("_r").alias("_p"),
                                         pl.col("_c").str.strip_chars().str.to_lowercase().alias("_k"))

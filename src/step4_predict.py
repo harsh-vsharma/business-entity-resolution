@@ -1,4 +1,4 @@
-import os, sys, time, json
+import os, time, json
 import numpy as np
 import polars as pl
 import lightgbm as lgb

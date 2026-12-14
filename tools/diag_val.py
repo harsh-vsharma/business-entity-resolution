@@ -1,8 +1,12 @@
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
 import polars as pl, sys
-sys.path.insert(0, './code/business_entity_resolution/src')
 from metrics import macro_f05
 from step1_prep import load_gt
-W = './work2'
+from config import WORK_DIR
+W = sys.argv[1] if len(sys.argv) > 1 else WORK_DIR
 va = pl.read_parquet(f'{W}/val_preds2.parquet')  # fold-9 kept pairs: src,c_rid,s1_rid,y,p1,p2
 p1 = pl.read_parquet(f'{W}/train_p1.parquet')
 best = p1.sort('p1', descending=True).unique(['src', 'c_rid'], keep='first').select('src', 'c_rid', pl.col('s1_rid').alias('best_s1'), pl.col('p1').alias('best_p1'))

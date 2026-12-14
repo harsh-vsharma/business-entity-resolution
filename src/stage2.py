@@ -1,7 +1,6 @@
 import os
 import numpy as np
 import polars as pl
-import lightgbm as lgb
 from rapidfuzz import process, fuzz
 from config import WORK_DIR, N_THREADS
 from features import pair_features

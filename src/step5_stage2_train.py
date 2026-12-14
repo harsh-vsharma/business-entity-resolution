@@ -7,7 +7,7 @@ from features import load_records, feature_columns
 from metrics import macro_f05
 from decode import assign
 from step1_prep import load_gt
-from step3_train import prep_cands, add_labels, build_features, to_xy, NFOLD, VAL_FOLD
+from step3_train import prep_cands, add_labels, to_xy, NFOLD, VAL_FOLD
 from stage2 import LGB_PARAMS, P_PRUNE, score_stage1, p_context, sibling_features, competitor_context, build_features_spill, to_x
 
 S2_TRAIN_FOLDS = [int(x) for x in os.environ.get("ER_S2_FOLDS", "4,5,6,7,8").split(",")]
