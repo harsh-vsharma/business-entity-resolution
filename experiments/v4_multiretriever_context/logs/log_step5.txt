@@ -1,0 +1,44 @@
+prune p1>=0.01: pairs 9,006,333 (4.08/S1), pos kept 0.9652 of ALL positives, 70s
+    siblings chunk 1/6: 4,463,783 pairs
+    siblings chunk 2/6: 4,472,201 pairs
+    siblings chunk 3/6: 4,457,170 pairs
+    siblings chunk 4/6: 4,465,013 pairs
+    siblings chunk 5/6: 4,460,030 pairs
+    siblings chunk 6/6: 4,462,456 pairs
+sibling features done 113s
+    features 2,000,000/9,006,333
+    features 4,000,000/9,006,333
+    features 6,000,000/9,006,333
+    features 8,000,000/9,006,333
+    features 9,006,333/9,006,333
+stage2 features 111 train 4505360 val 899510 211s
+stage1 p1 on val (competition-corrected):
+  thr=0.5: val macro F0.5=0.9706  per-country {'US': 0.9763, 'India': 0.9621}
+  thr=0.6: val macro F0.5=0.9717  per-country {'US': 0.9773, 'India': 0.9633}
+  thr=0.65: val macro F0.5=0.9720  per-country {'India': 0.9635, 'US': 0.9776}
+  thr=0.7: val macro F0.5=0.9722  per-country {'US': 0.9778, 'India': 0.9638}
+  thr=0.725: val macro F0.5=0.9722  per-country {'India': 0.9638, 'US': 0.9777}
+  thr=0.75: val macro F0.5=0.9721  per-country {'US': 0.9777, 'India': 0.9635}
+  thr=0.8: val macro F0.5=0.9717  per-country {'US': 0.9775, 'India': 0.963}
+  thr=0.85: val macro F0.5=0.9709  per-country {'India': 0.9619, 'US': 0.9768}
+Training until validation scores don't improve for 50 rounds
+[200]	valid_0's binary_logloss: 0.0493996
+[400]	valid_0's binary_logloss: 0.0486563
+[600]	valid_0's binary_logloss: 0.0484342
+Early stopping, best iteration is:
+[562]	valid_0's binary_logloss: 0.0484168
+top features: [('pq_gap_second', 12551194), ('p1', 6241324), ('ps_gap_best', 105314), ('pq_other_sum', 94873), ('qd_n_ratio', 76198), ('sib_addr_max', 67683), ('sib_hn_eq_any', 65323), ('ps_n_conf_src', 63246), ('qd_a_tset', 60530), ('ps_other_sum', 56517), ('sib_p1_max', 51944), ('pq_gap_best', 51146), ('h_suffix', 38534), ('sib_ratio_max', 35043), ('sib_addr_wmax', 34634), ('c_nnums', 33904), ('sf_name', 33740), ('a_tset', 32412), ('sd_a_tset', 28245), ('n_ratio', 25486), ('q_gap_second', 24862), ('nums_jacc', 24311), ('s_ncand', 23483), ('sib_name_wmax', 23404), ('ps_ncand', 23207)]
+stage2 p2 on val (competition-corrected):
+  thr=0.5: val macro F0.5=0.9759  per-country {'India': 0.9686, 'US': 0.9808}
+  thr=0.6: val macro F0.5=0.9766  per-country {'US': 0.9815, 'India': 0.9693}
+  thr=0.65: val macro F0.5=0.9768  per-country {'US': 0.9817, 'India': 0.9694}
+  thr=0.7: val macro F0.5=0.9768  per-country {'US': 0.9818, 'India': 0.9694}
+  thr=0.725: val macro F0.5=0.9767  per-country {'India': 0.9693, 'US': 0.9817}
+  thr=0.75: val macro F0.5=0.9766  per-country {'India': 0.9692, 'US': 0.9815}
+  thr=0.8: val macro F0.5=0.9763  per-country {'US': 0.9812, 'India': 0.9688}
+  thr=0.85: val macro F0.5=0.9758  per-country {'US': 0.9807, 'India': 0.9683}
+stage2 p2 on val (fold-only, pessimistic):
+  thr=0.7: val macro F0.5=0.9768  per-country {'US': 0.9818, 'India': 0.9694}
+  thr=0.725: val macro F0.5=0.9767  per-country {'US': 0.9817, 'India': 0.9693}
+  thr=0.75: val macro F0.5=0.9766  per-country {'India': 0.9692, 'US': 0.9815}
+done 343s

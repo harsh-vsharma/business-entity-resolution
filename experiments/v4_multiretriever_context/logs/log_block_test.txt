@@ -1,0 +1,16 @@
+  block test all France: 5721256 pairs, 12s
+  block test all India: 18856422 pairs, 126s
+  block test all US: 15262192 pairs, 183s
+  block test name France: 3984696 pairs, 190s
+  block test name India: 13530030 pairs, 267s
+  block test name US: 10803057 pairs, 299s
+  block test addr France: 8139240 pairs, 317s
+  block test addr India: 27379638 pairs, 370s
+  block test addr US: 22154351 pairs, 394s
+  block test fwd France: 1556690 pairs, 622s
+  block test fwd India: 4859904 pairs, 933s
+  block test fwd US: 3978636 pairs, 1111s
+  block test cng France: 218763 pairs, 1133s
+  block test cng India: 568670 pairs, 1191s
+  block test cng US: 552245 pairs, 1235s
+blocking done 1267s

@@ -1,0 +1,20 @@
+[project]
+name = "business-entity-resolution"
+version = "1.0.0"
+description = "Large-scale business entity resolution: sparse multi-space blocking, two-stage LightGBM matching and many-to-one decoding (Amazon ML Challenge 2026)."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [
+  { name = "Harsh Vardhan Sharma" },
+  { name = "Akshat Jha" },
+  { name = "Bhavya Sunkari" },
+]
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+extend-exclude = ["experiments"]
+
+[tool.ruff.lint]
+select = ["F"]

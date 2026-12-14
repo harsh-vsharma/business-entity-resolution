@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r requirements.txt ruff
+      - name: Lint
+        run: ruff check .
+      - name: Byte-compile
+        run: python -m compileall -q src tools experiments
+      - name: Import pipeline modules
+        env:
+          ER_WORK_DIR: /tmp/er_work
+          ER_OUT_DIR: /tmp/er_out
+        run: |
+          cd src && python -c "import config, normalize, translit, prep, blocking, features, stage2, decode, metrics, step1_prep, step2_block, step3_train, step4_predict, step5_stage2_train, step6_stage2_predict"

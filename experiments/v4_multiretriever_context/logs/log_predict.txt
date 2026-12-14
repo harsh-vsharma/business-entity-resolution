@@ -1,0 +1,61 @@
+    stage1 scored 2,000,000/96,244,504
+    stage1 scored 4,000,000/96,244,504
+    stage1 scored 6,000,000/96,244,504
+    stage1 scored 8,000,000/96,244,504
+    stage1 scored 10,000,000/96,244,504
+    stage1 scored 12,000,000/96,244,504
+    stage1 scored 14,000,000/96,244,504
+    stage1 scored 16,000,000/96,244,504
+    stage1 scored 18,000,000/96,244,504
+    stage1 scored 20,000,000/96,244,504
+    stage1 scored 22,000,000/96,244,504
+    stage1 scored 24,000,000/96,244,504
+    stage1 scored 26,000,000/96,244,504
+    stage1 scored 28,000,000/96,244,504
+    stage1 scored 30,000,000/96,244,504
+    stage1 scored 32,000,000/96,244,504
+    stage1 scored 34,000,000/96,244,504
+    stage1 scored 36,000,000/96,244,504
+    stage1 scored 38,000,000/96,244,504
+    stage1 scored 40,000,000/96,244,504
+    stage1 scored 42,000,000/96,244,504
+    stage1 scored 44,000,000/96,244,504
+    stage1 scored 46,000,000/96,244,504
+    stage1 scored 48,000,000/96,244,504
+    stage1 scored 50,000,000/96,244,504
+    stage1 scored 52,000,000/96,244,504
+    stage1 scored 54,000,000/96,244,504
+    stage1 scored 56,000,000/96,244,504
+    stage1 scored 58,000,000/96,244,504
+    stage1 scored 60,000,000/96,244,504
+    stage1 scored 62,000,000/96,244,504
+    stage1 scored 64,000,000/96,244,504
+    stage1 scored 66,000,000/96,244,504
+    stage1 scored 68,000,000/96,244,504
+    stage1 scored 70,000,000/96,244,504
+    stage1 scored 72,000,000/96,244,504
+    stage1 scored 74,000,000/96,244,504
+    stage1 scored 76,000,000/96,244,504
+    stage1 scored 78,000,000/96,244,504
+    stage1 scored 80,000,000/96,244,504
+    stage1 scored 82,000,000/96,244,504
+    stage1 scored 84,000,000/96,244,504
+    stage1 scored 86,000,000/96,244,504
+    stage1 scored 88,000,000/96,244,504
+    stage1 scored 90,000,000/96,244,504
+    stage1 scored 92,000,000/96,244,504
+    stage1 scored 94,000,000/96,244,504
+    stage1 scored 96,000,000/96,244,504
+    stage1 scored 96,244,504/96,244,504
+    siblings chunk 1/6: 3,909,085 pairs
+    siblings chunk 2/6: 3,904,008 pairs
+    siblings chunk 3/6: 3,908,241 pairs
+    siblings chunk 4/6: 3,908,341 pairs
+    siblings chunk 5/6: 3,904,806 pairs
+    siblings chunk 6/6: 3,901,402 pairs
+test kept 7,655,165 pairs (4.42/S1) 1862s
+    features 2,000,000/7,655,165
+    features 4,000,000/7,655,165
+    features 6,000,000/7,655,165
+    features 7,655,165/7,655,165
+matches 5,765,503 for 1,627,917 S1; done 1991s

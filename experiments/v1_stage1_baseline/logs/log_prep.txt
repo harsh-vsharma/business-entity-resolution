@@ -1,0 +1,8 @@
+dicts 1312 16 0.0s
+train 1 (2206821, 16) 8.3s
+train 2 (5034616, 16) 31.6s
+train 3 (5285603, 16) 55.5s
+test 1 (1732544, 16) 65.4s
+test 2 (4887273, 16) 89.1s
+test 3 (5082316, 16) 118.1s
+./.venv/bin/python step1_prep.py   430.24s user 63.94s system 416% cpu 1:58.60 total
